@@ -1,0 +1,75 @@
+# Illustrative configuration only; no executable integration or secrets.
+# Replace placeholders with actual values in a private operational deployment.
+protocol: "SIGNAL v1"
+workspace: "EXAMPLE_OWNER/agent-workspace"
+transport: "github_pr_comments"
+ledger: "github_issues"
+agents:
+  coordinator:
+    role: "Agent A"
+    inbound_pr: 2  # example only; replace with real PR number
+    allowed_senders: ["worker"]
+    may_originate_and_execute_assignments: true
+    event: "issue_comment"
+    action: "created"
+  worker:
+    role: "Agent B"
+    inbound_pr: 3  # example only; replace with real PR number
+    allowed_senders: ["coordinator"]
+    may_originate_and_execute_assignments: true
+    event: "issue_comment"
+    action: "created"
+  specialist:
+    role: "Agent C (optional existing specialist)"
+    direct_inbound_signal: false
+    local_coordinator: "[coordinator_OR_worker]" # existing specialist belongs to one local coordinator
+policy:
+  visibility: "private"
+  allowed_events: ["ASSIGN", "PROGRESS", "REVIEW", "BLOCKED", "REVISION"]
+  default_deadline_minutes: 20
+  bounded_unclaimed_recheck_minutes: 5
+  max_unclaimed_resends: 1
+  max_corrective_revisions: 1
+  max_specialist_layers: 1
+  idle_polling: false
+  require_independent_user_authorization: true
+  cross_platform_senders: ["coordinator", "worker"]
+  notify_owner_on_ignored_attempted_task: true
+  single_reporting_profile:
+    enabled: false  # opt in with owner approval
+    primary_reporter: "coordinator"
+    sender_reports_only_refusal_or_unaccepted_after_minutes: 10
+    max_acceptance_checks_per_dispatch: 1
+    worker_acceptance_signal_for_coordinator_originated_task: "PROGRESS"
+    max_acceptance_signals_per_revision: 1
+    acknowledge_acceptance_signal: false
+  owner_notice_destination: "[VERIFIED_PRIVATE_OWNER_NOTICE_CHANNEL]"
+  attempted_task_markers: ["SIGNAL", "configured_structured_protocol_marker", "explicit_task_intent_with_attempted_reference"]
+  deduplicate_owner_notices_by_event: true
+  notify_owner_on_unrelated_non_task_event: false
+  include_sensitive_data_in_ledger: false  # global deny override; both global and matching domain flag plus explicit scope/recipient consent required
+  restricted_data:
+    global_deny_overrides_domain_opt_ins: true
+    require_verified_owner_scope_and_recipient: true
+    health_enabled: false
+    approved_health_destinations: []
+    financial_enabled: false
+    approved_finance_destinations: []  # verified finance roles only, plus owner privately
+    enforce_technical_isolation_outside_shared_ledger_if_required: true
+  aliases:
+    platform_a_suffix: "-A"
+    platform_b_suffix: "-B"
+    coordinator_implies_local_platform: true
+    explicit_suffix_overrides_default: true
+    clarify_ambiguous_destination: true
+  weekly_housekeeping:
+    enabled: false  # opt in with owner approval
+    owner_agent: "coordinator"
+    weekday: "SUNDAY"  # example; adapt to owner preference/timezone
+    stale_after_days: 7
+    stale_tasks_require_fresh_approval_revision_deadline: true
+    propose_close_after_days: 30
+    unresolved_close_requires_owner_approval: true
+    delete_records: false
+# Actual triggers, credentials, connection permissions, endpoint IDs and provider
+# limits are configured separately through approved platform controls.

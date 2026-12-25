@@ -1,0 +1,26 @@
+# Local credentials and private environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials*
+secrets/
+secrets.*
+!.gitignore
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+# Generated caches and local logs
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+tmp/
