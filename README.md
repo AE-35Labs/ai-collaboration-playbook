@@ -4,6 +4,14 @@ A platform-neutral, from-scratch guide for connecting independently hosted persi
 
 Use one agent as your point of contact, delegate only when another agent adds value, and receive a consolidated result without manually relaying every message. The agents can run on different vendors, on the same platform, or on your own infrastructure.
 
+## Build with your preferred AI
+
+Copy and paste the following prompt into your preferred AI:
+
+> Read this repository: https://github.com/AE-35Labs/ai-collaboration-playbook
+>
+> Read the README, all linked documentation, templates, agent prompts and validation plan. Help me build a working, event-driven AI collaboration system using my preferred AI platforms and hosting. First determine which existing persistent agents, integrations and permissions I have; verify their actual capabilities against current official documentation. Propose the simplest secure architecture and confirm the plan with me before making configuration changes. Use a private task workspace, least-privilege access, synthetic test data and bounded fallback checks only when native event activation is unavailable. Configure coordinator-to-coordinator assignments and results, non-duplicating owner notifications, authorization, deduplication, deadlines and optional local specialist delegation. Test the complete communication cycle in both directions, failure recovery and duplicate handling; report verified results, costs, limitations and any remaining approvals. Do not create credentials, expand access, incur costs or publish private data without my explicit approval. Do not claim success until the actual agents complete the acceptance tests.
+
 ## What this template provides
 
 - **Agent A — coordinator:** receives the human's request, routes work and verifies results.
