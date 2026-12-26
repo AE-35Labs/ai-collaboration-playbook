@@ -94,6 +94,10 @@ Run `ruby scripts/check-docs.rb` from the repository root (Ruby 2.6+ with standa
 
 The [documentation CI](.github/workflows/docs-check.yml) is read-only, runs on relevant file changes **after** publication, and skips automatic runner allocation while the repo is private. A private manual dispatch may consume an Actions allowance; only dispatch after owner approval. No secrets, live agent signals, writes or deployment actions.
 
+## AI-Assisted Development
+
+The AI Collaboration Playbook was created through human-directed AI collaboration. OpenAI's ChatGPT served as the primary design, development and documentation assistant, with independent review assisted by xAI's Grok. Requirements and decisions were directed by AE-35Labs.
+
 ## License
 
 Documentation and templates are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). See the [official license](https://creativecommons.org/licenses/by/4.0/). This is a documentation playbook, not an executable connector. Do not include personal data in contributions. See [CONTRIBUTING.md](CONTRIBUTING.md).
