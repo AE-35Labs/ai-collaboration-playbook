@@ -78,7 +78,13 @@ See the [capability checklist](docs/01-architecture.md#minimum-capability-checkl
 
 ## Current operating model
 
-The [protocol](docs/03-protocol.md) and [operational AGENTS.md template](templates/AGENTS.md) define the complete rules: two coordinator identities with symmetric requester/executor roles, platform aliases, ignored-task owner notices, optional primary-coordinator-only owner reporting with a 10-minute acceptance exception, deadline/dedupe/STALE rules, default-deny restricted data and optional weekly housekeeping. A is the primary user contact. The configuration template illustrates the choices; it is not executable.
+The [protocol](docs/03-protocol.md) and [operational AGENTS.md template](templates/AGENTS.md) define the complete rules: two coordinator identities with symmetric requester/executor roles, platform aliases, ignored-task owner notices, optional primary-coordinator-only owner reporting with one material exception check, deadline/dedupe/STALE rules, default-deny restricted data and optional weekly housekeeping. A is the primary user contact. The configuration template illustrates the choices; it is not executable.
+
+## Lean operating default
+
+Use the lean default: batch related work for the same executor into a single bounded task; one ASSIGN and one terminal REVIEW or BLOCKED notification ordinarily. Record WORKING/RECEIVED and ordinary material progress only on the canonical record. Do not send receipt/acceptance, completion or acknowledgment signals. Treat historical acceptance PROGRESS as record-only; use PROGRESS for a genuinely actionable mid-task update only if explicitly configured (not routine acceptance). Report direct requested results and substantive failures, stalls, refusals or decisions once; silence ordinary background success, harmless duplicate/completed events and unrelated activity. Use at most one task-specific exception check for material or time-sensitive work; choose acceptance if critical or deadline otherwise, not both. Preserve authorization, privacy, unique claims, deadlines, recipient restrictions and no idle polling. Keep prompts short; historical tests are not live instructions.
+
+Each qualifying notification can cause an agent invocation even if the result is silent. Measure real platform usage rather than assuming GitHub event counts equal billed credits. Keep recurring safety fallbacks only when their reliability value justifies the additional runs; verify callable-only alternatives and missed-event recovery before removing them.
 
 ## Important boundaries
 

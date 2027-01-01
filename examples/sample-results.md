@@ -11,11 +11,7 @@ Claimed: 2030-01-01 12:00:05 UTC (synthetic)
 Scope: read-only official documentation verification.
 ```
 
-If the owner enabled the single-reporting profile, B may send one acceptance PROGRESS on PR_A after that verified claim, and A alone privately tells the owner (do not acknowledge it with a signal):
-
-```text
-SIGNAL v1 | FROM: worker | TO: coordinator | TASK: #42 | EVENT: PROGRESS | REV: 1
-```
+The canonical claim is the receipt. No acceptance notification is sent; B returns one terminal result signal when work is ready.
 
 Synthetic result:
 

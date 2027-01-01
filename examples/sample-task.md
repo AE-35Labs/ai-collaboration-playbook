@@ -39,4 +39,4 @@ Fictional PR_B #3 receives one reference-only top-level comment after the task i
 SIGNAL v1 | FROM: coordinator | TO: worker | TASK: #42 | EVENT: ASSIGN | REV: 1
 ```
 
-For the illustrative claim, optional acceptance PROGRESS, result, return signal and final review, see [sample results](sample-results.md).
+For the illustrative claim, result, return signal and final review, see [sample results](sample-results.md).

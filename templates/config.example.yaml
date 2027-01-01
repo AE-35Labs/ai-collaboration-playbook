@@ -27,22 +27,26 @@ policy:
   visibility: "private"
   allowed_events: ["ASSIGN", "PROGRESS", "REVIEW", "BLOCKED", "REVISION"]
   default_deadline_minutes: 20
-  bounded_unclaimed_recheck_minutes: 5
+  batch_related_tasks: true
+  max_material_exception_checks_per_dispatch: 1
+  routine_acceptance_notifications: false
+  routine_deadline_checks: false
   max_unclaimed_resends: 1
   max_corrective_revisions: 1
   max_specialist_layers: 1
   idle_polling: false
   require_independent_user_authorization: true
   cross_platform_senders: ["coordinator", "worker"]
-  notify_owner_on_ignored_attempted_task: true
+  notify_owner_on_material_ignored_attempted_task: true
+  notify_owner_on_harmless_completed_duplicate: false
   single_reporting_profile:
     enabled: false  # opt in with owner approval
     primary_reporter: "coordinator"
     sender_reports_only_refusal_or_unaccepted_after_minutes: 10
-    max_acceptance_checks_per_dispatch: 1
-    worker_acceptance_signal_for_coordinator_originated_task: "PROGRESS"
-    max_acceptance_signals_per_revision: 1
+    worker_acceptance_signal_for_coordinator_originated_task: false
+    max_acceptance_signals_per_revision: 0
     acknowledge_acceptance_signal: false
+    routine_background_success_notices: false
   owner_notice_destination: "[VERIFIED_PRIVATE_OWNER_NOTICE_CHANNEL]"
   attempted_task_markers: ["SIGNAL", "configured_structured_protocol_marker", "explicit_task_intent_with_attempted_reference"]
   deduplicate_owner_notices_by_event: true
